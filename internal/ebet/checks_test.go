@@ -430,3 +430,49 @@ func TestYearlyIncrease(t *testing.T) {
 		t.Errorf("no yearly increase warning: %v", res.Warnings)
 	}
 }
+
+// Review: an amendment that lowers the wage class is applied to past days, so
+// a shortfall at PHP 755 read "floor met" at PHP 718 with no word. The result
+// must name the revision that changed the floor terms; a revision that leaves
+// them alone must not.
+func TestRevisionThatChangesTheFloorTermsIsNamed(t *testing.T) {
+	w := fixture(t)
+	a := mustAgree(t, w, agreement(Apprenticeship, "NCR", ncrGeneral, "2027-01-04", "2027-12-31", "566.25"))
+	log(t, w, a.ID, "2027-01-04", SitePlant, "8")
+	if _, err := w.AddPayment(Payment{Agreement: a.ID, PeriodFrom: "2027-01-04", PeriodTo: "2027-01-04", Amount: 54000, PaidOn: "2027-01-05"}, now); err != nil {
+		t.Fatal(err)
+	}
+	b := a
+	b.Reason = "plan reworded"
+	b.Plan = b.Plan[:1]
+	mustAgree(t, w, b)
+	res, _ := w.AllowanceCheck(a.ID, "2027-01-04", "2027-01-04")
+	if res.Status != "short" || len(res.Warnings) != 0 {
+		t.Fatalf("plan-only revision: status %s warnings %v", res.Status, res.Warnings)
+	}
+	c := b
+	c.Reason = "enterprise now under 10 workers"
+	c.WageClass = NewWageTable(w.Wages, w.Confirmations).Classes("NCR")[1]
+	mustAgree(t, w, c)
+	res, _ = w.AllowanceCheck(a.ID, "2027-01-04", "2027-01-04")
+	if res.Required != 53850 || res.Status != "short" { // 718 × 75% = 538.50 floor met, agreed 566.25 not
+		t.Fatalf("after the class change: floor %s status %s", res.Required, res.Status)
+	}
+	if len(res.Warnings) != 1 || !strings.Contains(res.Warnings[0], "revision 3") || !strings.Contains(res.Warnings[0], "revision 2)") {
+		t.Fatalf("the class change was not named: %v", res.Warnings)
+	}
+}
+
+// Review: a 13-digit daily rate overflowed int64 and printed a negative agreed amount.
+func TestDailyRateOverTheCeilingIsRefused(t *testing.T) {
+	if _, err := ParseRates("2027-01-04 1,000,000.01"); err == nil {
+		t.Error("an agreed rate over PHP 1,000,000 a day was accepted")
+	}
+	if _, err := ParseRates("2027-01-04 1,000,000.00"); err != nil {
+		t.Errorf("the ceiling itself was refused: %v", err)
+	}
+	w := fixture(t)
+	if _, err := w.AddWage(WageRow{Region: "NCR", Class: ncrGeneral, From: "2027-01-01", Daily: 9_999_999_999_999_99, WageOrder: "typo"}, now); err == nil {
+		t.Error("a 13-digit minimum wage was accepted")
+	}
+}

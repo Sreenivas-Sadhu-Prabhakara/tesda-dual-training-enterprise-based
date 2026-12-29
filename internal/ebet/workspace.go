@@ -346,6 +346,18 @@ func (w *Workspace) Revisions(id string) int {
 	return n
 }
 
+// MaxDaily is the largest daily rate accepted. No real allowance or minimum
+// wage comes near it, and it keeps every day's exact sums inside int64: a
+// 13-digit typo overflowed the floor into a wrong figure.
+const MaxDaily = Centavos(1_000_000_00)
+
+func checkDaily(c Centavos) error {
+	if c > MaxDaily {
+		return fmt.Errorf("PHP %s a day is over PHP %s: check the amount for a typo", c, MaxDaily)
+	}
+	return nil
+}
+
 // ParseRates reads one step per line: "YYYY-MM-DD amount".
 func ParseRates(text string) ([]RateStep, error) {
 	var out []RateStep
@@ -362,6 +374,9 @@ func ParseRates(text string) ([]RateStep, error) {
 			return nil, fmt.Errorf("rate line %d: %w", i+1, err)
 		}
 		c, err := ParseCentavos(amt)
+		if err == nil {
+			err = checkDaily(c)
+		}
 		if err != nil {
 			return nil, fmt.Errorf("rate line %d: %w", i+1, err)
 		}
@@ -729,6 +744,9 @@ func (w *Workspace) AddWage(r WageRow, now time.Time) (WageRow, error) {
 	}
 	if r.Daily <= 0 {
 		return r, errors.New("give the daily minimum wage")
+	}
+	if err := checkDaily(r.Daily); err != nil {
+		return r, err
 	}
 	r.WageOrder = strings.TrimSpace(r.WageOrder)
 	if r.WageOrder == "" {

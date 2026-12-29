@@ -47,6 +47,9 @@ func OpenStore(path string) (*Store, error) {
 	if err := json.Unmarshal(raw, loaded); err != nil {
 		return nil, fmt.Errorf("the data file %s is damaged or cut off (%v): put your backup copy in its place; the tool will not open it as empty", absolute, err)
 	}
+	if loaded.Version == 0 { // every file this tool writes says version 1; "null" or "{}" would open as an empty workspace
+		return nil, fmt.Errorf("the data file %s is not a workspace written by this tool: put your backup copy in its place; the tool will not open it as empty", absolute)
+	}
 	loaded.Normalise()
 	s.ws = loaded
 	return s, nil

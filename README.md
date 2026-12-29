@@ -96,6 +96,9 @@ makes no outbound network call.
   amount for an apprentice's yearly increase. It does not decide which expenses count as "actual training
   expenses" under s.20. Allowances paid are counted only if you tick that box, and an upskilling trainee's
   wages are never counted.
+- An amendment applies to every day, including days before it was recorded. When an amendment changes the type,
+  wage area, class or allowance days, the allowance check names that revision. If the change took effect from a
+  date, check the earlier days under the earlier revision's terms yourself. A daily rate over PHP 1,000,000 is refused as a typo.
 - Minor limits are applied to every type. The Act states them in s.13(a), which is written for General EBET.
 - A week is Monday to Sunday. The deduction uses calendar years. Ask your accountant if your taxable year is a
   fiscal year.

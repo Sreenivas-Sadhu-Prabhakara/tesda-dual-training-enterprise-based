@@ -117,7 +117,7 @@ func TestAgreementFormRoundTrips(t *testing.T) {
 
 func TestDamagedOrEmptyFileIsRefused(t *testing.T) {
 	dir := t.TempDir()
-	for name, body := range map[string]string{"empty.json": "", "cut.json": `{"version":1,"agreements":[{"id":"AG`} {
+	for name, body := range map[string]string{"empty.json": "", "cut.json": `{"version":1,"agreements":[{"id":"AG`, "null.json": "null", "bare.json": "{}"} {
 		p := filepath.Join(dir, name)
 		_ = os.WriteFile(p, []byte(body), 0o600)
 		if _, err := OpenStore(p); err == nil {

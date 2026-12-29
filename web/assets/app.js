@@ -165,6 +165,7 @@
       box.appendChild(el("p", "v", a.id + " · " + a.trainee + " · " + TYPE[a.type]));
       box.appendChild(el("p", "sub", row.enterprise + " · " + a.qualification + " · " + a.start + " to " + a.end + (row.revisions > 1 ? " · amended " + (row.revisions - 1) + " time(s)" : "")));
       box.appendChild(el("p", "sub", "Allowance: " + al.headline));
+      al.warnings.forEach(function (w) { box.appendChild(el("p", "sub", "Check: " + w)); });
       var h = row.hours.total;
       box.appendChild(el("p", "sub", "Hours to date — school " + hm(h.loggedSchool) + " of " + hm(h.planSchool) + " planned; plant " + hm(h.loggedPlant) + " of " + hm(h.planPlant) + " planned."));
       if (!row.attended) box.appendChild(el("p", "sub", "No attendance logged in this period: the hour limits were not checked."));

@@ -199,6 +199,7 @@ func (w *Workspace) AllowanceCheck(id, from, to string) (AllowanceResult, error)
 		res.Warnings = append(res.Warnings, fmt.Sprintf("the agreed daily rate is below the floor on %d day(s), from %s", len(res.BelowFloor), res.BelowFloor[0]))
 	}
 	res.Warnings = append(res.Warnings, yearlyIncrease(a, to)...)
+	res.Warnings = append(res.Warnings, revisedTerms(w.Agreements, a)...)
 	if res.Paid < res.Agreed {
 		res.ShortOfAgree = res.Agreed - res.Paid
 	}
@@ -239,6 +240,33 @@ func (w *Workspace) AllowanceCheck(id, from, to string) (AllowanceResult, error)
 		res.Headline = "DRAFT — " + res.Headline
 	}
 	return res, nil
+}
+
+// revisedTerms names the latest revision that changed the terms the floor is
+// read from. The latest revision is applied to every day, including days
+// before it was recorded, so a class lowered later can turn a past shortfall
+// into "floor met" without a word.
+func revisedTerms(all []Agreement, a Agreement) []string {
+	days := map[string]string{"all": "school and plant days", "plant": "plant days only"}
+	terms := func(x Agreement) string {
+		return fmt.Sprintf("%s · %s · %s · %s", x.Type, x.WageArea, x.WageClass, days[x.AllowanceDays])
+	}
+	var prev, changed *Agreement
+	for i := range all {
+		x := &all[i]
+		if x.ID != a.ID || x.Rev > a.Rev {
+			continue
+		}
+		if prev != nil && terms(*prev) != terms(*x) {
+			changed = x
+		}
+		prev = x
+	}
+	if changed == nil {
+		return nil
+	}
+	return []string{fmt.Sprintf("revision %d (recorded %s) changed the terms the floor is read from to %s, and they are applied to every day here, including days before that revision: if the change took effect from a date, check the earlier days under the earlier terms (revision %d)",
+		changed.Rev, changed.RecordedAt, terms(a), changed.Rev-1)}
 }
 
 // yearlyIncrease warns when an apprenticeship over a year shows no rise in
