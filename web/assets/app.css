@@ -85,3 +85,9 @@ table.grid td.bad { color: var(--bad); font-weight: 700; }
   .tabs, .flash, form, .btnrow, .record .acts, .hero .who { display: none; }
   .panel { border: none; padding: 0; }
 }
+
+/* Amber small text needs a darker shade on light surfaces to meet AA contrast; dark mode keeps the kit's warn. */
+:root { --warn-text: color-mix(in srgb, var(--warn) 72%, black); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --warn-text: var(--warn); } }
+:root[data-theme="dark"]{ --warn-text: var(--warn); }
+.chip.amber, .counts .c.amber .n, .verdict.unknown .v { color: var(--warn-text); }
