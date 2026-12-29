@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>EBET Dual-Training Programme Manager · Open MSME</title>
+<meta name="description" content="A free, offline programme workspace for Philippine enterprise-based training under RA 12063: training agreements, school and plant competency hours, attendance at both sites, the allowance checked against the minimum wage in force on each day trained, and monitoring and incentive working reports.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> EBET Programme Manager <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">TVET · Philippines · RA 12063</p>
+    <h1>Enterprise-based training programme manager</h1>
+    <p class="lede">A training provider and its partner enterprise share one trainee across two sites, and the paperwork falls between them: the agreement, the hours at school and in the plant, the attendance, the allowance, the reports. This keeps all of it in one local workspace and checks the allowance against the minimum wage in force on each day trained.</p>
+    <div class="who">
+      <span class="pill">TVET providers and partner enterprises</span>
+      <span class="pill reg">RA 12063 ss. 4, 11, 13, 20, 25, 31, 36</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>The law changed: RA 7686 is repealed</h2>
+    <p>The Dual Training System Act of 1994 (RA 7686) was repealed by the <strong>Enterprise-Based Education and Training Framework Act (Republic Act No. 12063)</strong>, section 36, approved on 7 November 2024. RA 12063 recognises three kinds of programme, and the tool asks which one each agreement is:</p>
+    <ul>
+      <li><strong>General EBET</strong>: delivered within six months (s.4(f)), at most 8 training hours a day (s.13(a)), with an allowance that covers transport, meals and agreed costs. No percentage of the minimum wage applies.</li>
+      <li><strong>Apprenticeship</strong>: for trainees aged 18 or over (s.4(a)), up to three years (s.11), with an allowance <strong>not lower than 75% of the applicable minimum wage</strong> and a yearly increase in programmes over a year (s.13(b)). Training is 8 hours a day, with at most 2 hours of overtime at 25% more per hour (s.13(b)), and 6 days a week (implementing rules).</li>
+      <li><strong>Upskilling</strong>: for employees, on full wages and benefits (s.13(c)). Not counted in the trainee cap.</li>
+    </ul>
+    <p>A programme registered before RA 12063 stays valid until TESDA reassesses and revalidates it (s.31). The tool marks it as one and flags any training logged after its certificate expires.</p>
+
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Agreements, with history</h3><p>Each trainee's agreement holds the programme type, partner enterprise, dates, wage area, agreed daily allowance (one line per yearly step) and competency plan. It is refused if it breaks the 6-month, 3-year or age-18 rule. A change is a new revision with a reason, and the earlier one is kept.</p></div>
+      <div class="feat"><h3>Hours at both sites</h3><p>Planned school and plant hours per competency, set against attendance logged at each site. Hours logged with no competency are a line of their own, never dropped.</p></div>
+      <div class="feat"><h3>An attendance register</h3><p>Nothing is edited or deleted. A correction is a new entry that replaces the old one, and both stay listed. The day trained is typed, the time recorded is stamped by the tool, and a day in the future is refused.</p></div>
+      <div class="feat"><h3>Allowance by the day worked</h3><p>Each day trained uses the minimum wage in force <em>on that day</em> for the trainee's region and class. A day with no known rate makes the result "cannot check", never "paid". A check using a rate nobody has confirmed is stamped DRAFT.</p></div>
+      <div class="feat"><h3>Hour limits</h3><p>Hours summed over both sites against the limits for the programme type: overtime over 2 hours, more than 6 days a week, and for a minor, any overtime or more than 40 hours a week. A period with no attendance says it checked nothing.</p></div>
+      <div class="feat"><h3>Trainee cap</h3><p>Trainees on a General EBET or apprenticeship agreement, counted once each, against 20% of the regular employees recorded on or before the day checked (s.25). With no headcount it says it cannot check.</p></div>
+      <div class="feat"><h3>Monitoring report</h3><p>A CSV covering every agreement in a period: hours, allowance status, breaches with the rule each one breaks, and the cap. It is this tool's own working layout, and the file says so on its first line.</p></div>
+      <div class="feat"><h3>Training-expense deduction</h3><p>The s.20 additional deduction: 50% of actual training expenses dated to 31 December 2027 and 75% from 1 January 2028, capped at the lower of 5% of direct labour expenses or PHP 25 million a year.</p></div>
+    </div>
+
+    <h2>Worked example (made up)</h2>
+    <p>An apprentice in Metro Manila, general (non-agriculture) class, where the wage table holds PHP 755 a day under Wage Order NCR-28 from 26 September 2026. Every name and figure here is invented for illustration: do not copy it.</p>
+    <ul>
+      <li>Floor per 8-hour day: 755 × 75% = <strong>PHP 566.25</strong>.</li>
+      <li>Three days in the plant and one at school, 8 hours each: 4 × 566.25 = PHP 2,265.00.</li>
+      <li>One day of 9 hours 30 minutes, so 1 hour 30 minutes of overtime: 566.25 + 1.5 × (566.25 ÷ 8) × 1.25 = 566.25 + 132.71484375 = PHP 698.96484375.</li>
+      <li>Total for the five days, rounded once and up to the centavo: <strong>PHP 2,963.97</strong>.</li>
+      <li>A payment of PHP 2,900.00 for that pay period leaves the trainee <strong>PHP 63.97</strong> under the floor. Until someone confirms the PHP 755 row against the wage order, the result is stamped DRAFT.</li>
+    </ul>
+    <p>A day under 8 hours counts its share of the daily rate (hours ÷ 8). A payment counts only when its whole pay period falls inside the dates checked. One that runs past them is listed as not counted.</p>
+
+    <h2>The minimum wage table</h2>
+    <p>Minimum wages are set by region and class of employer, and several change between December 2026 and May 2027. The tool ships only the figures the Open MSME law check read from the <a href="https://nwpc.dole.gov.ph/">National Wages and Productivity Commission</a> on 22 December 2026, every one unconfirmed. Where a region publishes a range (Region IV-A at PHP 550–645, for example), the table holds a marker saying a new order took effect and no class amounts. From that day the region answers "cannot check" until you add your class's rate. The tool never guesses which class gets which figure. Negros Island Region has no wage order of its own yet: Negros Occidental, including Bacolod, follows Region VI, and Negros Oriental and Siquijor follow Region VII.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0">go build -o tesda-dual-training-enterprise-based .
+./tesda-dual-training-enterprise-based
+# choose a port or data file
+./tesda-dual-training-enterprise-based -addr 127.0.0.1:8137 -data ~/ebet.json
+# tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. The tool binds to the loopback address, keeps everything in one JSON file readable only by your user account, and makes no outbound network call.</p>
+
+    <h2>What it does not do</h2>
+    <div class="note">
+      <p>It does not file anything with TESDA or the BIR, and the monitoring CSV and deduction figures are not a prescribed form. It cannot see whether your programme is registered or whether the enterprise holds the TESDA certification s.20 requires. It knows only what you type in. It does not price an upskilling trainee's overtime or compare their pay to their regular wage. The Act sets no amount for an apprentice's yearly increase, so the tool only flags an anniversary with no rise. This is a working aid, not legal advice.</p>
+    </div>
+
+    <h2>Related tools</h2>
+    <p><a href="https://sreenivas-sadhu-prabhakara.github.io/tesda-utpras-program-registration/">UTPRAS programme registration</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/tvet-competency-based-assessment/">competency-based assessment</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/trainee-placement-retention-outcome/">placement and retention</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/tesda-scholarship-enrollment-fund/">scholarship fund liquidation</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+<script src="assets/ui.js"></script>
+</body>
+</html>

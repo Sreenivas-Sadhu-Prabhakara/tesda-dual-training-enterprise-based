@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>EBET Dual-Training Programme Manager · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> EBET Programme Manager <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your workspace is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">TVET · Philippines · RA 12063</p>
+    <h1>Enterprise-based training programme manager</h1>
+    <p class="lede">Register each trainee's training agreement, plan competency hours at school and in the plant, log attendance at both sites, check the allowance against the minimum wage in force on each day trained, and compile the monitoring and incentive working reports.</p>
+    <div class="who">
+      <span class="pill">TVET providers and partner enterprises</span>
+      <span class="pill reg">RA 12063 ss. 4, 11, 13, 20, 25 · regional wage orders</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="note">RA 7686, the Dual Training System Act, is repealed (RA 12063 s.36). Every agreement here is one of the three RA 12063 types. A programme registered under RA 7686 stays valid until TESDA revalidates it (s.31): mark it so and give its certificate expiry.</p>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="check" aria-pressed="true">Programme check</button>
+    <button type="button" data-tab="agreements" aria-pressed="false">Agreements</button>
+    <button type="button" data-tab="attendance" aria-pressed="false">Attendance</button>
+    <button type="button" data-tab="allowance" aria-pressed="false">Allowance</button>
+    <button type="button" data-tab="wages" aria-pressed="false">Wage table</button>
+    <button type="button" data-tab="reports" aria-pressed="false">Incentive &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── programme check ───────── -->
+  <section class="card panel" id="panel-check">
+    <h2>Programme check for a period</h2>
+    <p class="hint">Every agreement running in the period: allowance against the floor, hour-limit breaches, hours by site, and the trainee cap on the last day.</p>
+    <form id="check-form" class="row3">
+      <div class="field"><label for="check-from">From</label><div class="inp"><input type="date" id="check-from" required></div></div>
+      <div class="field"><label for="check-to">To</label><div class="inp"><input type="date" id="check-to" required></div></div>
+      <div class="field"><span class="lab-gap" aria-hidden="true">&nbsp;</span><button class="btn primary" type="submit">Run the check</button></div>
+    </form>
+    <div id="check-out"></div>
+  </section>
+
+  <!-- ───────── agreements ───────── -->
+  <section class="card panel" id="panel-agreements" hidden>
+    <h2>Training agreements</h2>
+    <div id="agreement-list"></div>
+    <p class="empty" id="agreement-empty" hidden>No agreement yet. Add the partner enterprise first, then the agreement.</p>
+    <div id="hours-out"></div>
+
+    <h3 class="sub" id="agreement-form-title">Register an agreement</h3>
+    <form id="agreement-form">
+      <input type="hidden" id="ag-id">
+      <div class="row2">
+        <div class="field"><label for="ag-trainee">Trainee's name</label><input type="text" id="ag-trainee" autocomplete="off" required></div>
+        <div class="field"><label for="ag-birth">Birth date <span class="hint">sets the age rules</span></label><div class="inp"><input type="date" id="ag-birth" required></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="ag-enterprise">Partner enterprise</label><select id="ag-enterprise" required></select></div>
+        <div class="field"><label for="ag-type">Programme type</label>
+          <select id="ag-type" required>
+            <option value="">— choose —</option>
+            <option value="general">General EBET (at most 6 months)</option>
+            <option value="apprenticeship">Apprenticeship (18 and over, up to 3 years)</option>
+            <option value="upskilling">Upskilling (employees, full wages)</option>
+          </select></div>
+      </div>
+      <p class="hint" id="ag-type-rule"></p>
+      <div class="row2">
+        <div class="field"><label for="ag-qual">Qualification</label><input type="text" id="ag-qual" placeholder="e.g. the NC title on the registration" required></div>
+        <div class="field"><label for="ag-ref">Registration reference <span class="hint">as on your TESDA papers</span></label><input type="text" id="ag-ref"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="ag-start">Start</label><div class="inp"><input type="date" id="ag-start" required></div></div>
+        <div class="field"><label for="ag-end">End</label><div class="inp"><input type="date" id="ag-end" required></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label class="check"><input type="checkbox" id="ag-legacy"> Registered under RA 7686 (pending revalidation)</label></div>
+        <div class="field" id="ag-cert-field" hidden><label for="ag-cert">Registration certificate expiry</label><div class="inp"><input type="date" id="ag-cert"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="ag-area">Wage area <span class="hint">where the trainee trains in the plant</span></label><select id="ag-area"></select></div>
+        <div class="field"><label for="ag-class">Class of employer <span class="hint">a row of the wage table</span></label><select id="ag-class"></select></div>
+      </div>
+      <div class="field"><label for="ag-days">Allowance is paid for</label>
+        <select id="ag-days">
+          <option value="all">Every day trained, at school or in the plant</option>
+          <option value="plant">Days in the plant only</option>
+        </select></div>
+      <div class="field"><label for="ag-rates">Agreed daily allowance (or wage) <span class="hint">one line each: start date, a space, PHP amount — add a line for each yearly increase</span></label>
+        <textarea id="ag-rates" rows="3" placeholder="2027-01-04 566.25"></textarea></div>
+      <div class="field"><label for="ag-plan">Competency plan <span class="hint">one line each: code | title | school hours | plant hours</span></label>
+        <textarea id="ag-plan" rows="4" placeholder="CORE1 | Title of the unit | 40 | 160"></textarea></div>
+      <div class="field" id="ag-reason-field" hidden><label for="ag-reason">Why it is being changed <span class="hint">the earlier version is kept</span></label><input type="text" id="ag-reason"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="ag-submit">Register the agreement</button>
+        <button class="btn ghost" type="button" id="ag-cancel" hidden>Stop editing</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Partner enterprises and headcount</h3>
+    <p class="hint">The trainee cap (RA 12063 s.25) counts General EBET and apprenticeship trainees against 20% of the regular employees recorded on or before the day checked.</p>
+    <div class="row2">
+      <form id="enterprise-form">
+        <div class="field"><label for="en-name">Enterprise name</label><input type="text" id="en-name" required></div>
+        <button class="btn ghost" type="submit">Add enterprise</button>
+      </form>
+      <form id="headcount-form">
+        <div class="field"><label for="hc-enterprise">Enterprise</label><select id="hc-enterprise" required></select></div>
+        <div class="row2">
+          <div class="field"><label for="hc-asof">As of</label><div class="inp"><input type="date" id="hc-asof" required></div></div>
+          <div class="field"><label for="hc-regular">Regular employees</label><input type="text" inputmode="numeric" id="hc-regular" required></div>
+        </div>
+        <button class="btn ghost" type="submit">Record headcount</button>
+      </form>
+    </div>
+    <div id="enterprise-list"></div>
+  </section>
+
+  <!-- ───────── attendance ───────── -->
+  <section class="card panel" id="panel-attendance" hidden>
+    <h2>Attendance at both sites</h2>
+    <p class="hint">A register: nothing is edited or deleted. A correction is a new entry that replaces the old one, and both stay listed. The day trained is what you type; the time it was recorded is set by the tool.</p>
+    <form id="att-form">
+      <input type="hidden" id="att-supersedes">
+      <div class="row2">
+        <div class="field"><label for="att-agreement">Agreement</label><select id="att-agreement" required></select></div>
+        <div class="field"><label for="att-date">Day trained</label><div class="inp"><input type="date" id="att-date" required></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="att-site">Site</label>
+          <select id="att-site" required>
+            <option value="plant">In the plant (enterprise)</option>
+            <option value="school">At school (provider)</option>
+          </select></div>
+        <div class="field"><label for="att-hours">Hours <span class="hint">8, 7.5 or 7:30</span></label><input type="text" id="att-hours" inputmode="decimal" required></div>
+        <div class="field"><label for="att-comp">Competency</label><select id="att-comp"></select></div>
+      </div>
+      <div class="field"><label for="att-note">Note <span class="hint">required when correcting</span></label><input type="text" id="att-note"></div>
+      <p class="hint" id="att-correcting" hidden></p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="att-submit">Log attendance</button>
+        <button class="btn ghost" type="button" id="att-cancel" hidden>Stop correcting</button>
+      </div>
+    </form>
+    <h3 class="sub">Entries for this agreement</h3>
+    <div id="att-list"></div>
+  </section>
+
+  <!-- ───────── allowance ───────── -->
+  <section class="card panel" id="panel-allowance" hidden>
+    <h2>Allowance check</h2>
+    <form id="alw-form" class="row3">
+      <div class="field"><label for="alw-agreement">Agreement</label><select id="alw-agreement" required></select></div>
+      <div class="field"><label for="alw-from">From</label><div class="inp"><input type="date" id="alw-from" required></div></div>
+      <div class="field"><label for="alw-to">To</label><div class="inp"><input type="date" id="alw-to" required></div></div>
+      <div class="field"><button class="btn primary" type="submit">Check the allowance</button></div>
+    </form>
+    <div id="alw-out"></div>
+
+    <h3 class="sub">Record a payment</h3>
+    <form id="pay-form">
+      <input type="hidden" id="pay-supersedes">
+      <div class="row3">
+        <div class="field"><label for="pay-agreement">Agreement</label><select id="pay-agreement" required></select></div>
+        <div class="field"><label for="pay-from">Pay period from</label><div class="inp"><input type="date" id="pay-from" required></div></div>
+        <div class="field"><label for="pay-to">Pay period to</label><div class="inp"><input type="date" id="pay-to" required></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="pay-amount">Amount paid, PHP</label><input type="text" inputmode="decimal" id="pay-amount" placeholder="1,234.50" required></div>
+        <div class="field"><label for="pay-on">Paid on</label><div class="inp"><input type="date" id="pay-on" required></div></div>
+        <div class="field"><label for="pay-ref">Reference <span class="hint">payslip or voucher no.</span></label><input type="text" id="pay-ref"></div>
+      </div>
+      <p class="hint" id="pay-correcting" hidden></p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="pay-submit">Record payment</button>
+        <button class="btn ghost" type="button" id="pay-cancel" hidden>Stop correcting</button>
+      </div>
+    </form>
+    <div id="pay-list"></div>
+  </section>
+
+  <!-- ───────── wage table ───────── -->
+  <section class="card panel" id="panel-wages" hidden>
+    <h2>Minimum wage table</h2>
+    <p class="note">The starting rows are the figures the Open MSME law check read from the National Wages and Productivity Commission (nwpc.dole.gov.ph) on 22 December 2026, and every one is <strong>unconfirmed</strong> until somebody reads it against the wage order. Any allowance check that uses an unconfirmed row is stamped DRAFT. Where a region publishes a range, the table holds a marker and no class amount: add your class's rate from the wage order. Negros Island Region has no order of its own yet; its provinces follow Region VI or VII.</p>
+    <div class="field"><label for="wg-filter">Region</label><select id="wg-filter"></select></div>
+    <div id="wage-list"></div>
+
+    <h3 class="sub" id="wg-form-title">Add a rate</h3>
+    <form id="wage-form">
+      <input type="hidden" id="wg-supersedes">
+      <div class="row2">
+        <div class="field"><label for="wg-region">Region</label><select id="wg-region" required></select></div>
+        <div class="field"><label for="wg-class">Class of employer <span class="hint">as the wage order words it</span></label><input type="text" id="wg-class" list="wg-classes" required><datalist id="wg-classes"></datalist></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="wg-from">In force from</label><div class="inp"><input type="date" id="wg-from" required></div></div>
+        <div class="field"><label for="wg-daily">Daily minimum wage, PHP</label><input type="text" inputmode="decimal" id="wg-daily" required></div>
+        <div class="field"><label for="wg-order">Wage order</label><input type="text" id="wg-order" placeholder="its number as printed" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="wg-source">Where you read it</label><input type="text" id="wg-source" placeholder="URL or document, with date"></div>
+        <div class="field"><label for="wg-by">Your name</label><input type="text" id="wg-by"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="wg-submit">Add the rate</button>
+        <button class="btn ghost" type="button" id="wg-cancel" hidden>Stop correcting</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── incentive and data ───────── -->
+  <section class="card panel" id="panel-reports" hidden>
+    <h2>Additional deduction for training expenses (RA 12063 s.20)</h2>
+    <form id="claim-form">
+      <div class="row3">
+        <div class="field"><label for="cl-year">Calendar year</label><input type="number" id="cl-year" min="2024" max="2100" step="1" required></div>
+        <div class="field"><label for="cl-dle">Total direct labour expenses, PHP</label><input type="text" inputmode="decimal" id="cl-dle" required></div>
+        <div class="field"><label class="check"><input type="checkbox" id="cl-allow"> Count allowances paid as training expense</label></div>
+      </div>
+      <button class="btn primary" type="submit">Work out the deduction</button>
+    </form>
+    <div id="claim-out"></div>
+
+    <h3 class="sub">Training expenses</h3>
+    <form id="exp-form">
+      <input type="hidden" id="exp-supersedes">
+      <div class="row3">
+        <div class="field"><label for="exp-date">Date incurred</label><div class="inp"><input type="date" id="exp-date" required></div></div>
+        <div class="field"><label for="exp-cat">What it was for</label><input type="text" id="exp-cat" required></div>
+        <div class="field"><label for="exp-amount">Amount, PHP</label><input type="text" inputmode="decimal" id="exp-amount" required></div>
+      </div>
+      <div class="field"><label for="exp-note">Note <span class="hint">required when correcting</span></label><input type="text" id="exp-note"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="exp-submit">Record expense</button>
+        <button class="btn ghost" type="button" id="exp-cancel" hidden>Stop correcting</button>
+      </div>
+    </form>
+    <div id="exp-list"></div>
+
+    <h3 class="sub">Data</h3>
+    <form id="settings-form" class="row2">
+      <div class="field"><label for="set-provider">Training provider name <span class="hint">printed on reports</span></label><input type="text" id="set-provider"></div>
+      <div class="field"><span class="lab-gap" aria-hidden="true">&nbsp;</span><button class="btn ghost" type="submit">Save</button></div>
+    </form>
+    <p class="hint">Everything is in one file on this machine: <code id="data-file-full"></code>. It holds trainees' names, birth dates and pay, and is readable only by the user account that runs the tool. Back it up by copying that file. Nothing is sent anywhere.</p>
+    <p class="hint">Related Open MSME tools: <a href="https://sreenivas-sadhu-prabhakara.github.io/tesda-utpras-program-registration/">UTPRAS programme registration</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/tvet-competency-based-assessment/">competency-based assessment</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/trainee-placement-retention-outcome/">placement and retention</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/tesda-scholarship-enrollment-fund/">scholarship fund liquidation</a>.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed · a working aid, not legal advice, not a TESDA or BIR system</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

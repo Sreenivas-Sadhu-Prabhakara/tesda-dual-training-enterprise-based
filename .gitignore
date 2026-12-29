@@ -1,0 +1,14 @@
+# the built binary
+/tesda-dual-training-enterprise-based
+/tesda-dual-training-enterprise-based.exe
+
+# the workspace holds trainees names, birth dates and pay: never commit it
+*-data.json
+*-data.json.tmp-*
+*.csv
+
+.tmp/
+.DS_Store
+*.swp
+.idea/
+.vscode/
